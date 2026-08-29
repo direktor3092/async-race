@@ -1,0 +1,224 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #1a1a1a;
+  color: #eee;
+  margin: 0;
+  padding: 20px;
+}
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+nav button {
+  background: #444;
+  color: #eee;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+nav button:hover {
+  background: #666;
+}
+.car-card {
+  border: 1px solid #555;
+  padding: 10px;
+  margin: 10px 0;
+}
+.road {
+  position: relative;
+  height: 60px;
+  background: #333;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.car {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 30px;
+  border-radius: 4px;
+}
+.pagination {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pagination button {
+  background: #444;
+  color: #eee;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  padding: 8px;
+  border: 1px solid #555;
+}
+th {
+  cursor: pointer;
+}
+th:hover {
+  background: #333;
+}
+/* ===== POPUP  ===== */
+.winner-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.winner-modal {
+  background: #1e1e1e;
+  border: 2px solid #f1c40f;
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.winner-modal h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  color: #f1c40f;
+}
+
+.winner-modal p {
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+  color: #eee;
+}
+
+.winner-modal-btn {
+  background: #f1c40f;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.winner-modal-btn:hover {
+  background: #f39c12;
+}
+/* ===== UPDATE MODAL ===== */
+.update-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.update-modal {
+  background: #1e1e1e;
+  border: 2px solid #f1c40f;
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: modalPop 0.3s ease;
+}
+
+.update-modal h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #f1c40f;
+  text-align: center;
+}
+
+.update-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.update-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #eee;
+  font-weight: bold;
+}
+
+.update-modal input[type="text"],
+.update-modal input[type="color"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #eee;
+  font-size: 1rem;
+}
+
+.update-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.update-modal-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.update-modal-btn.save {
+  background: #f1c40f;
+  color: #1a1a1a;
+}
+
+.update-modal-btn.save:hover {
+  background: #f39c12;
+}
+
+.update-modal-btn.cancel {
+  background: #555;
+  color: #eee;
+}
+
+.update-modal-btn.cancel:hover {
+  background: #777;
+}
